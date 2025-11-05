@@ -1,0 +1,179 @@
+/* Full-screen background */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background image + gradient + blur */
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('../img/wallpaper-1.jpg') no-repeat center center/cover;
+  filter: blur(5px) brightness(0.6);
+  z-index: -2;
+}
+
+/* Animated gradient overlay for depth */
+.gradient-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1b1f3b88, #3b1b5e88, #6b3b9c88, #3b3b9c88);
+  background-size: 400% 400%;
+  animation: gradientAnim 20s ease infinite;
+  z-index: -1;
+  mix-blend-mode: overlay;
+}
+
+@keyframes gradientAnim {
+  0% {background-position:0% 50%;}
+  50% {background-position:100% 50%;}
+  100% {background-position:0% 50%;}
+}
+
+/* Glass chat container - wider and taller */
+.chat-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;          /* wider */
+  max-width: 1300px;    /* max width */
+  height: 95%;         /* taller */
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.07);  /* more transparent */
+  backdrop-filter: blur(8px) saturate(200%);
+  -webkit-backdrop-filter: blur(8px) saturate(200%);
+  border-radius: 30px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Chat header */
+.chat-header {
+  padding: 25px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.8rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+}
+
+/* Chat body */
+.chat-body {
+  flex: 1;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+/* Chat messages */
+.message {
+  padding: 14px 22px;
+  border-radius: 30px;
+  max-width: 65%;
+  word-wrap: break-word;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  color: #fff;
+  font-size: 15px;
+}
+
+.user {
+  align-self: flex-end;
+  background: rgba(0, 200, 255, 0.25);
+}
+
+.bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Footer */
+.chat-footer {
+  display: flex;
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+}
+
+.chat-footer input {
+  flex: 1;
+  padding: 18px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 16px;
+}
+
+.chat-footer button {
+  margin-left: 12px;
+  padding: 0 25px;
+  border-radius: 20px;
+  border: none;
+  background: rgba(0,200,255,0.35);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.chat-footer button:hover {
+  background: rgba(0,200,255,0.6);
+}
+
+.back-btn {
+    position: relative;          /* changed from absolute for pseudo-element */
+    text-decoration: none;
+    top: 20px;
+    left: 50px;
+    padding: 8px 15px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1); /* semi-transparent base */
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: hidden;            /* important for pseudo-element */
+    z-index: 1;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.back-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;                      /* cover entire button */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: inherit;
+    z-index: -1;                 /* behind the button text */
+    transition: all 0.3s ease;
+}
+
+/* Optional hover effect */
+.back-btn:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.5);
+}
+

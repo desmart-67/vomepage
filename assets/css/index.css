@@ -1,0 +1,284 @@
+@import "main.css";
+body {
+    background: url('../img/wallpaper-1.jpg') center/cover no-repeat;
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.25);
+    backdrop-filter: blur(8px);
+    z-index: -1;
+}
+
+header {
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(5px);
+    z-index: -1;
+}
+
+.title {
+    color: #97b8ff;
+}
+
+.chatbot,
+.profile {
+    text-decoration: none;
+    color: white;
+    font-size: 26px;
+    padding: 6px;
+    border-radius: 8px;
+    transition: .25s;
+    display: flex;
+    align-items: center;
+}
+
+.chatbot:hover,
+.profile:hover {
+    background: #1d65ff;
+}
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-weight: 600;
+}
+
+.google-search {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img {
+    width: 180px;
+    margin-bottom: 25px;
+    scale: 2;
+}
+
+.search-box {
+    width: min(500px, 90%);
+    height: 48px;
+    background: #fff;
+    border: 1px solid #dcdcdc;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.material-icons,
+.material-symbols-outlined {
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+}
+
+.right-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bookmarks {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+}
+
+.bookmark-tile {
+    width: 95px;
+    height: 95px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    border: 1px solid #dadce0;
+    transition: .2s;
+}
+
+.bookmark-tile:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    transform: translateY(-3px);
+}
+
+.bookmark-tile img {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 6px;
+}
+
+.bookmark-tile span {
+    font-size: 13px;
+    color: #202124;
+}
+
+/* News Section */
+.news-section {
+    width: 100%;
+    padding: 40px 10%;
+    color: #fff;
+}
+
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.news-card {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.3);
+    text-decoration: none;
+    color: white;
+    transition: .25s;
+}
+
+.news-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.news-info {
+    padding: 12px;
+}
+
+.news-info h4 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.news-info p {
+    font-size: 13px;
+    opacity: .85;
+}
+
+/* Hover Effect */
+.news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+/* Glass Footer */
+.glass-footer {
+    width: 100%;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border-top: 1px solid rgba(255,255,255,0.35);
+    padding: 40px 10% 20px;
+    color: #fff;
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 40px;
+    margin-bottom: 25px;
+}
+
+.footer-section h4 {
+    font-size: 15px;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 8px;
+}
+
+.footer-section ul li a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.85);
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.footer-section ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-section.brand h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.social-icons a {
+    font-size: 22px;
+    margin-right: 10px;
+    color: #fff;
+    transition: .2s;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+    color: #a6c8ff;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    opacity: 0.8;
+}

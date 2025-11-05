@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vomepage AI Chat</title>
+  <link rel="stylesheet" href="../assets/css/chatbot.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <!-- Background Gradient + Depth -->
+  <div class="background"></div>
+
+  <!-- Floating Glass Chat Panel -->
+  <div class="chat-container">
+    <div class="chat-header">
+      <h2>Vomepage AI</h2>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="message bot">Hello! I'm your AI assistant. Ask me anything.</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="userInput" placeholder="Type your question..." />
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <a href="../index.html" class="back-btn material-icons">arrow_back</a>
+
+  <script src="../assets/js/chatbot.js"></script>
+</body>
+</html>
